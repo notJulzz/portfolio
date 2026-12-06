@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julian's Podcast Clips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a freelancer's portfolio landing page, confident and plain
+   IDEA a contact sheet of vertical screens, like a wall of phones playing the reels
+   PICTURE five phone frames playing the real clips, full width under the title
+   COLOUR white (night #0e0e0e), ink black, caption yellow #ffc400 from the clips, one grey
+   TYPE Archivo wide 800 display + Inter text
+   LAYOUT laptop: title across the top, reel wall beneath, then bands; phone: title, sideways reel scroller, stacked bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f4f4f4);--mute:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#e4e4e4,#2a2a2a);--panel:light-dark(#f5f5f3,#171717);--y:#ffc400;--on-y:#111}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.brand{font-family:Archivo,"Arial Black",sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);max-width:18ch}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:20px}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:3px solid var(--ink)}
+.brand{font-size:20px}
+.brand span{font-family:Inter,sans-serif;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--mute);font-size:15px;margin-left:8px}
+nav .links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+nav .links a{text-decoration:none;padding:10px 0}
+nav .links a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:clamp(28px,4vw,56px)}
+.lede{font-size:17px;max-width:60ch;margin:0 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--y);color:var(--on-y);border-color:var(--y)}
+.btn:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.reels{padding-top:clamp(20px,3vw,36px)}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.clip{margin:0}
+.phone{position:relative;aspect-ratio:9/16;border-radius:22px;background:#000;border:6px solid #111;overflow:hidden;box-shadow:0 10px 0 -4px var(--line)}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.clip figcaption{padding-top:12px;font-size:15px;line-height:1.35}
+.clip figcaption b{display:block;font-weight:600}
+.clip .meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mute);font-size:14px;margin-top:4px}
+.clip .meta a{white-space:nowrap}
+.pager{display:none;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.pager button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.credit{color:var(--mute);font-size:14px;margin:18px 0 0;max-width:80ch}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;border-top:3px solid var(--ink)}
+.gets div{padding:18px 0;border-bottom:1px solid var(--line)}
+.gets b{display:block;font-size:17px;margin-bottom:4px}
+.gets p{margin:0;color:var(--mute)}
+.how{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps div{border-top:3px solid var(--ink);padding-top:14px}
+.steps b{display:block;font-size:18px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+.offer{background:var(--y);color:var(--on-y)}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.offer h2{margin:0}
+.offer p{margin:0 0 10px;font-size:17px}
+.offer small{display:block;font-size:14px}
+footer{border-top:3px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
+footer p{margin:0}
+footer .mute{color:var(--mute);font-size:14px}
+@media(max-width:1000px){
+.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;scrollbar-width:thin}
+.clip{flex:0 0 clamp(200px,34vw,250px);scroll-snap-align:start}
+.pager{display:flex}
+}
+@media(max-width:760px){.hero,.offer .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.clip{flex-basis:62vw}.brand span{display:block;margin:2px 0 0}}
+@media(prefers-reduced-motion:reduce){.row{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-block:0">
+  <div class="wrap">
+    <nav>
+      <div class="brand">Julian <span>Podcast clip editor</span></div>
+      <div class="links"><a href="#clips">Clips</a><a href="#what">What you get</a><a href="#how">How it works</a><a href="#offer">Free clips</a></div>
+    </nav>
+    <div class="hero">
+      <h1>Podcast clips that hook in the first two seconds</h1>
+      <div>
+        <p class="lede">I turn long episodes into vertical clips for TikTok, YouTube Shorts and Reels: the strongest line first, captions you can read on a phone, and an ending on the punchline.</p>
+        <div class="cta"><a class="btn main" href="#offer">Get 3 clips free</a><a class="btn" href="#clips">Watch the clips</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band reels" id="clips" aria-label="Sample clips">
+  <div class="wrap">
+    <div class="pager"><button type="button" id="prev" aria-label="Previous clip">&#8592;</button><button type="button" id="next" aria-label="Next clip">&#8594;</button></div>
+    <div class="row" id="row" tabindex="0" aria-label="Clips, scroll sideways"></div>
+    <p class="credit">Cut for the First Press podcast's clipping campaign (Press On Ventures), from the episode footage the campaign provides. Each clip is live on YouTube Shorts and TikTok.</p>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <h2>What every clip gets</h2>
+    <div class="gets">
+      <div><b>The best line first</b><p>Each clip opens on its most surprising sentence, with a title band that tells viewers why to stay.</p></div>
+      <div><b>Captions you can read on a phone</b><p>Big word-by-word captions, a few words at a time, with the key words highlighted.</p></div>
+      <div><b>No clipped words</b><p>Every cut is placed in a pause and checked, so no word starts or ends mid-syllable.</p></div>
+      <div><b>One idea, ending on the punchline</b><p>Each clip stands on its own and stops when the point lands, with no wind-down.</p></div>
+      <div><b>Ready to post</b><p>1080&#215;1920, levelled sound, plus a title, caption and hashtags for each platform.</p></div>
+      <div><b>Your look, not mine</b><p>The clean business style shown here, motion graphics and b-roll when your brand wants more, or the style of any reference clip you send.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>Send an episode</b><p>Any link works: YouTube, Dropbox, Google Drive, OneDrive, or the file itself. Have a clip whose style you love? Send it as a reference and I'll match it, or let me suggest a look.</p></div>
+      <div><b>I find the moments</b><p>I go through the whole episode and pick the lines that work on their own and stop the scroll.</p></div>
+      <div><b>You get clips ready to post</b><p>Clips plus titles and captions. Ask for changes until you're happy with them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band offer" id="offer">
+  <div class="wrap">
+    <h2>The first 3 podcasts get 3 clips free</h2>
+    <div>
+      <p>I'm building my portfolio. The first 3 podcasts that say yes get their first 3 clips free. All I ask in return is an honest testimonial if you like them.</p>
+      <small>To claim a spot, reply to the message that brought you here with a link to your latest episode (any link works).</small>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="brand">Julian <span>Podcast clip editor</span></p>
+    <p class="mute">Clips for TikTok, YouTube Shorts and Instagram Reels.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const clips = [
+    {id:"willie-own-100", title:"Own 100% of a small profitable business?", len:"44 s", yt:"https://youtube.com/shorts/w0bop8Twh0Q", tt:"https://www.tiktok.com/@mikeylabs1/video/7713556826838551826"},
+    {id:"lauren-okr-babies", title:"Her company's OKR? Babies born", len:"35 s", yt:"https://youtube.com/shorts/JJQTfEWwQMI", tt:"https://www.tiktok.com/@mikeylabs1/video/7712863262257319189"},
+    {id:"jake-ai-website", title:"AI used their own website against them", len:"42 s", yt:"https://youtube.com/shorts/CTt1ikbX0zw", tt:"https://www.tiktok.com/@mikeylabs1/video/7713958869449346310"},
+    {id:"lauren-three-families", title:"Why she caps egg donors at three families", len:"38 s", yt:"https://youtube.com/shorts/wDy-MDC4jyE", tt:"https://www.tiktok.com/@mikeylabs1/video/7712862962326965525"},
+    {id:"willie-vc-ai-recruiting", title:"This VC replaced a recruiting team with AI", len:"37 s", yt:"https://youtube.com/shorts/Yw_5E_0JvYw", tt:"https://www.tiktok.com/@mikeylabs1/video/7713560438004403457"}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const row = document.getElementById("row");
+  row.innerHTML = clips.map(c => `
+    <figure class="clip">
+      <div class="phone"><video src="${esc(c.id)}.mp4" poster="${esc(c.id)}.jpg" controls playsinline preload="none" aria-label="${esc(c.title)}"></video></div>
+      <figcaption><b>${esc(c.title)}</b><span class="meta"><span>${esc(c.len)}</span><a href="${esc(c.yt)}">YouTube</a><a href="${esc(c.tt)}">TikTok</a></span></figcaption>
+    </figure>`).join("");
+  const vids = [...row.querySelectorAll("video")];
+  vids.forEach(v => v.addEventListener("play", () => vids.forEach(o => { if (o !== v) o.pause(); })));
+  const items = [...row.querySelectorAll(".clip")];
+  const step = dir => {
+    const left = row.scrollLeft;
+    const target = dir > 0 ? items.find(i => i.offsetLeft - row.offsetLeft > left + 4) : [...items].reverse().find(i => i.offsetLeft - row.offsetLeft < left - 4);
+    if (target) row.scrollTo({left: target.offsetLeft - row.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  };
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  row.addEventListener("keydown", e => { if (e.key === "ArrowRight") { step(1); e.preventDefault(); } if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); } });
+}
+</script>
+</body>
+</html>
