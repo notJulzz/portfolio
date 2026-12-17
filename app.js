@@ -200,7 +200,7 @@
       setError(url, "Please enter a full link starting with https://"); ok = false;
     } else setError(url);
 
-    if (msg.value.trim().length < 10) { setError(msg, "Please add a few words about your show."); ok = false; } else setError(msg);
+    if (msg.value.trim().length < 10) { setError(msg, "Please add a few words about what you need."); ok = false; } else setError(msg);
 
     return ok;
   }
@@ -221,20 +221,7 @@
     }
 
     var data = Object.fromEntries(new FormData(form).entries());
-    if (data.botcheck) return; // honeypot
-
-    if (!data.access_key || data.access_key === "YOUR_WEB3FORMS_ACCESS_KEY") {
-      // No Web3Forms key yet: open the visitor's email app with the message filled in.
-      var body = "Name: " + data.name + "\nEmail: " + data.email +
-        (data.channel_url ? "\nChannel: " + data.channel_url : "") +
-        "\nLooking for: " + data.looking_for + "\n\n" + data.message;
-      window.location.href = "mailto:" + emailText +
-        "?subject=" + encodeURIComponent("Inquiry from your portfolio") +
-        "&body=" + encodeURIComponent(body);
-      statusEl.className = "form-status ok";
-      statusEl.textContent = "Your email app should open with the message ready to send.";
-      return;
-    }
+    if (data._honey) return; // honeypot: bots fill hidden fields
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending…";
@@ -246,7 +233,8 @@
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
-        if (res.ok && res.body.success) {
+        // FormSubmit returns success as the string "true".
+        if (res.ok && String(res.body.success) === "true") {
           form.reset();
           statusEl.className = "form-status ok";
           statusEl.textContent = "Thanks! Your message is in. I'll reply within 24 hours.";
@@ -256,7 +244,7 @@
       })
       .catch(function (err) {
         statusEl.className = "form-status err";
-        statusEl.textContent = "Couldn't send: " + err.message + " You can also email me directly.";
+        statusEl.textContent = "Couldn't send (" + err.message + "). Please email me at " + emailText + ".";
       })
       .then(function () {
         submitBtn.disabled = false;

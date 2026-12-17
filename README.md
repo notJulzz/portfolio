@@ -10,7 +10,7 @@ clips.json   your portfolio clips (edit this, not the HTML)
 _headers     Cloudflare security and cache headers
 ```
 
-Still to fill in: `YOUR_HANDLE` (the Cal.com booking link) and `YOUR_WEB3FORMS_ACCESS_KEY` in `index.html`, and your clips in `clips.json`.
+Live at https://notjulzz.github.io/portfolio/ (GitHub Pages, repo notJulzz/portfolio, main branch, root folder).
 
 ## 1. Preview locally
 
@@ -56,12 +56,11 @@ ffmpeg -ss 0.8 -i in.mp4 -frames:v 1 -vf scale=540:-2 -q:v 4 media/name.jpg
 
 Videos are never loaded until someone presses play; only then is a `youtube-nocookie.com` iframe added.
 
-## 3. Connect the form (Web3Forms)
+## 3. The inquiry form (FormSubmit)
 
-1. Go to https://web3forms.com, enter the email address that should receive inquiries, and they'll email you a free access key.
-2. In `index.html`, replace `YOUR_WEB3FORMS_ACCESS_KEY` with that key.
+The form posts to `https://formsubmit.co/ajax/julianlim313@gmail.com`, which emails each inquiry to that address. No key or server is needed.
 
-Submissions are sent from the browser straight to Web3Forms, so no server is needed. Until the key is set, the form shows a "not connected yet" message instead of sending.
+The first time it is used, FormSubmit doesn't deliver the message. Instead it emails an **Activate Form** link to that address. Click it once, and every inquiry after that arrives in the inbox.
 
 ## 4. Deploy to Cloudflare Pages
 

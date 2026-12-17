@@ -10,16 +10,6 @@
     "note": "Clipping campaign. Story-led cut with B-roll inserts and a serif hook title."
   },
   {
-    "id": "scott-adam-grant",
-    "video": "media/scott-adam-grant.mp4",
-    "poster": "media/scott-adam-grant.jpg",
-    "title": "He passed on Warby Parker",
-    "clientOrShow": "Scott D. Clary · Adam Grant",
-    "category": "Name cards",
-    "duration": "0:39",
-    "note": "Sample edit. Guest name card, B-roll on key words, one big word on screen at a time."
-  },
-  {
     "id": "wsh-meme-coins",
     "video": "media/wsh-meme-coins.mp4",
     "poster": "media/wsh-meme-coins.jpg",
@@ -38,16 +28,6 @@
     "category": "Clean title band",
     "duration": "0:44",
     "note": "Clipping campaign. Fixed headline band and word-by-word captions, no extra effects."
-  },
-  {
-    "id": "joyce-yes-people",
-    "video": "media/joyce-yes-people.mp4",
-    "poster": "media/joyce-yes-people.jpg",
-    "title": "Matakot ka sa 'yes' people",
-    "clientOrShow": "Joyce Pring",
-    "category": "Taglish",
-    "duration": "0:30",
-    "note": "Sample edit. Taglish captions timed to her speech, plus text-message graphics."
   },
   {
     "id": "rod-multifamily",
