@@ -110,6 +110,7 @@
     clips.forEach(function (clip) {
       var card = document.createElement("article");
       card.className = "clip";
+      if (clip.id) card.id = clip.id;
       card._clip = clip;
       card.innerHTML =
         '<div class="clip-media">' + facadeHTML(clip) + "</div>" +
@@ -120,14 +121,32 @@
           '<h3 class="clip-title">' + esc(clip.title) + "</h3>" +
           (clip.clientOrShow ? '<p class="clip-client">' + esc(clip.clientOrShow) + "</p>" : "") +
           (clip.note ? '<p class="clip-note">' + esc(clip.note) + "</p>" : "") +
+          (clip.id ? '<button type="button" class="clip-link">Copy link to this clip</button>' : "") +
         "</div>";
       grid.appendChild(card);
     });
   }
 
+  // A link like .../portfolio/#wsh-meme-coins scrolls to that clip and outlines it.
+  function showHashTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var card = document.getElementById(id);
+    if (!card || !card.classList.contains("clip")) return;
+    grid.querySelectorAll(".clip.is-target").forEach(function (c) { c.classList.remove("is-target"); });
+    card.classList.add("is-target");
+    card.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", showHashTarget);
+
   grid.addEventListener("click", function (e) {
     var btn = e.target.closest(".clip-play");
-    if (btn) play(btn.closest(".clip"));
+    if (btn) { play(btn.closest(".clip")); return; }
+    var link = e.target.closest(".clip-link");
+    if (link) {
+      var id = link.closest(".clip").id;
+      copyText(location.origin + location.pathname + "#" + id, "Link copied!");
+    }
   });
 
   fetch("clips.json", { cache: "no-cache" })
@@ -141,33 +160,37 @@
         return;
       }
       renderClips(clips);
+      showHashTarget();
     })
     .catch(function (err) {
       grid.innerHTML = '<p class="muted grid-status">Couldn\'t load clips.json (' + esc(err.message) +
         "). If you opened the file directly, run a local server instead (see README).</p>";
     });
 
-  /* ---------- Copy email ---------- */
-  var copyBtn = document.getElementById("copy-email");
-  var emailText = document.getElementById("email-address").textContent.trim();
-  copyBtn.addEventListener("click", function () {
-    function done() { toast("Copied!"); }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(emailText).then(done, fallback);
-    } else {
-      fallback();
-    }
+  /* ---------- Copy to clipboard ---------- */
+  function copyText(text, msg) {
+    function done() { toast(msg); }
     function fallback() {
       var ta = document.createElement("textarea");
-      ta.value = emailText;
+      ta.value = text;
       ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) { toast(emailText); }
+      try { document.execCommand("copy"); done(); } catch (e) { toast(text); }
       document.body.removeChild(ta);
     }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  var emailText = document.getElementById("email-address").textContent.trim();
+  document.getElementById("copy-email").addEventListener("click", function () {
+    copyText(emailText, "Copied!");
   });
 
   /* ---------- Footer year ---------- */

@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Julian Lim · Short-Form Video Editor</title>
-  <meta name="description" content="Julian Lim edits Reels, TikToks and YouTube Shorts for creators, podcasts and brands, with strong hooks, clean captions and 48-hour delivery.">
+  <meta name="description" content="Julian Lim cuts podcast and talking-head episodes into Shorts, Reels and TikToks: the strongest line first, readable captions, no dead air, ready in 48 hours.">
   <meta name="theme-color" content="#0A0A0C">
 
   <meta property="og:title" content="Julian Lim · Short-Form Video Editor">
-  <meta property="og:description" content="Reels, TikToks and YouTube Shorts with strong hooks, clean captions and 48-hour delivery.">
+  <meta property="og:description" content="Podcast and talking-head clips that keep people watching. Based in Manila (GMT+8), up to 5 clips a day.">
   <meta property="og:type" content="website">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0C'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='none' stroke='%236366F1' stroke-width='2'/%3E%3Cpath d='M14 12.5v7l5.5-3.5z' fill='%23F5F5F7'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0C'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Cpath d='M14 12.5v7l5.5-3.5z' fill='%23F5F5F7'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://i.ytimg.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -33,9 +32,9 @@
       </button>
       <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="#work">Work</a>
-        <a href="#process">Process</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Book a Free Sample</a>
+        <a href="mailto:julianlim313@gmail.com" class="btn btn-primary btn-sm">Email me</a>
       </nav>
     </div>
   </header>
@@ -44,19 +43,17 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <p class="pill"><span class="dot" aria-hidden="true"></span>Available for new clients</p>
-        <h1>Short-form edits that stop the scroll.</h1>
-        <p class="lead">I edit Reels, TikToks and YouTube Shorts for creators, podcasts and brands. Every clip gets a hook that holds attention, clean captions and tight pacing, and it's ready to post in 48 hours.</p>
+        <p class="hero-kicker">Short-form editor · Manila, GMT+8</p>
+        <h1>Podcast and talking-head clips that keep people watching.</h1>
+        <p class="lead">I turn long episodes into 20–45 second Shorts, Reels and TikToks. The strongest line goes first, the captions are readable with the sound off, and there's no dead air. Ready in 48 hours.</p>
         <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">See My Work</a>
-          <a href="#contact" class="btn btn-ghost">Request a Free Test Clip</a>
+          <a href="#work" class="btn btn-primary">See the clips</a>
+          <a href="mailto:julianlim313@gmail.com" class="btn btn-ghost">Email me</a>
         </div>
-        <ul class="hero-meta" aria-label="Highlights">
-          <li>YouTube Shorts</li>
-          <li>Reels</li>
-          <li>TikTok</li>
-          <li>Podcast clips</li>
-          <li>Ads &amp; promos</li>
+        <ul class="hero-meta" aria-label="At a glance">
+          <li>YouTube Shorts, Reels, TikTok</li>
+          <li>Up to 5 clips a day</li>
+          <li>48-hour turnaround</li>
         </ul>
       </div>
     </section>
@@ -66,8 +63,8 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">One clip for each style I edit</h2>
-          <p class="muted">Campaign clips are ones I edited for clipping campaigns. Sample edits are free samples I cut from shows' public episodes. Tap any clip to play it.</p>
+          <h2 id="work-title">Three clips, three styles</h2>
+          <p class="muted">Campaign clips are ones I edited for clipping campaigns. Sample edits are free samples I cut from shows' public episodes. Tap a clip to play it.</p>
         </div>
         <div class="grid" id="clip-grid" aria-live="polite">
           <p class="muted grid-status">Loading clips…</p>
@@ -75,30 +72,24 @@
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="section" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2 id="process-title">Three steps from episode to posted</h2>
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about-intro">
+          <div class="avatar" aria-hidden="true">JL</div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Hi, I'm Julian.</h2>
+          <p class="muted">I'm a Computer Engineering student at Mapúa University in Manila, and I edit short-form clips for podcasts and talking-head channels. I use my own FFmpeg and Whisper workflow for cuts and captions, so clips come back fast and look the same every time.</p>
+          <p class="muted">I'm early in this, so I'll cut a free test clip from your footage before you pay anything.</p>
         </div>
-        <ol class="steps">
-          <li class="card step">
-            <span class="step-num">01</span>
-            <h3>Send your footage</h3>
-            <p class="muted">Share raw clips, a long video or a YouTube link. No brief needed, though notes on your audience help.</p>
-          </li>
-          <li class="card step">
-            <span class="step-num">02</span>
-            <h3>Hook selection &amp; edit</h3>
-            <p class="muted">I pick the strongest moments, cut them to 15–60 seconds, add captions, reframe to 9:16 and level the audio.</p>
-          </li>
-          <li class="card step">
-            <span class="step-num">03</span>
-            <h3>Review &amp; post</h3>
-            <p class="muted">Clips arrive within 48 hours in a shared Drive folder, named and ready to publish.</p>
-          </li>
-        </ol>
+        <dl class="facts card">
+          <div><dt>Based in</dt><dd>Manila, Philippines (GMT+8). Footage sent at the end of a US or European workday comes back by the next morning.</dd></div>
+          <div><dt>Turnaround</dt><dd>48 hours per batch</dd></div>
+          <div><dt>Capacity</dt><dd>Up to 5 clips a day</dd></div>
+          <div><dt>Formats</dt><dd>9:16 for YouTube Shorts, Reels and TikTok, 15–60 seconds</dd></div>
+          <div><dt>Languages</dt><dd>English and Filipino</dd></div>
+          <div><dt>Delivery</dt><dd>Shared Google Drive folder, files named and ready to post</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -107,7 +98,7 @@
       <div class="container contact">
         <div class="contact-info">
           <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Let's make your next clip</h2>
+          <h2 id="contact-title">Want a clip from your next episode?</h2>
           <p class="muted">Email me directly or reply to my application. Send a link to your channel or footage and I'll cut a free test clip so you can judge the work first.</p>
 
           <div class="email-row">
@@ -115,7 +106,6 @@
             <button type="button" class="btn btn-ghost btn-sm" id="copy-email">Copy Email</button>
           </div>
         </div>
-
       </div>
     </section>
   </main>
@@ -125,7 +115,7 @@
       <p class="muted">© <span id="year">2026</span> Julian Lim. All rights reserved.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="#work">Work</a>
-        <a href="#process">Process</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="#top">Back to top ↑</a>
       </nav>

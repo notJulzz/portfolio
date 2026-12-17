@@ -1,5 +1,15 @@
 [
   {
+    "id": "firstpress-own-100",
+    "video": "media/firstpress-own-100.mp4",
+    "poster": "media/firstpress-own-100.jpg",
+    "title": "Own 100% of a small profitable business?",
+    "clientOrShow": "First Press",
+    "category": "Clean title band",
+    "duration": "0:44",
+    "note": "Clipping campaign. Fixed headline band and word-by-word captions, no extra effects."
+  },
+  {
     "id": "serhant-13yo-14m",
     "video": "media/serhant-13yo-14m.mp4",
     "poster": "media/serhant-13yo-14m.jpg",
@@ -18,25 +28,5 @@
     "category": "Data graphics",
     "duration": "0:35",
     "note": "Sample edit. An on-screen graphic turns the numbers into something you can see."
-  },
-  {
-    "id": "firstpress-own-100",
-    "video": "media/firstpress-own-100.mp4",
-    "poster": "media/firstpress-own-100.jpg",
-    "title": "Own 100% of a small profitable business?",
-    "clientOrShow": "First Press",
-    "category": "Clean title band",
-    "duration": "0:44",
-    "note": "Clipping campaign. Fixed headline band and word-by-word captions, no extra effects."
-  },
-  {
-    "id": "rod-multifamily",
-    "video": "media/rod-multifamily.mp4",
-    "poster": "media/rod-multifamily.jpg",
-    "title": "Multifamily is down 30%. He's bullish.",
-    "clientOrShow": "Rod Khleif",
-    "category": "Two-camera",
-    "duration": "0:25",
-    "note": "Sample edit. Cuts between both speakers' cameras, with the key numbers highlighted."
   }
 ]
