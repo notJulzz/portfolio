@@ -56,11 +56,9 @@ ffmpeg -ss 0.8 -i in.mp4 -frames:v 1 -vf scale=540:-2 -q:v 4 media/name.jpg
 
 Videos are never loaded until someone presses play; only then is a `youtube-nocookie.com` iframe added.
 
-## 3. The inquiry form (FormSubmit)
+## 3. Contact
 
-The form posts to `https://formsubmit.co/ajax/julianlim313@gmail.com`, which emails each inquiry to that address. No key or server is needed.
-
-The first time it is used, FormSubmit doesn't deliver the message. Instead it emails an **Activate Form** link to that address. Click it once, and every inquiry after that arrives in the inbox.
+There is no form. Visitors email julianlim313@gmail.com directly (mailto link plus a Copy Email button) or reply to the job application.
 
 ## 4. Deploy to Cloudflare Pages
 
