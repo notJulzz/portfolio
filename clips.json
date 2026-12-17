@@ -1,0 +1,62 @@
+[
+  {
+    "id": "serhant-13yo-14m",
+    "video": "media/serhant-13yo-14m.mp4",
+    "poster": "media/serhant-13yo-14m.jpg",
+    "title": "Her 13-year-old found a $14M house",
+    "clientOrShow": "The Inside Deal · Ryan Serhant",
+    "category": "Story + B-roll",
+    "duration": "0:37",
+    "note": "Clipping campaign. Story-led cut with B-roll inserts and a serif hook title."
+  },
+  {
+    "id": "scott-adam-grant",
+    "video": "media/scott-adam-grant.mp4",
+    "poster": "media/scott-adam-grant.jpg",
+    "title": "He passed on Warby Parker",
+    "clientOrShow": "Scott D. Clary · Adam Grant",
+    "category": "Name cards",
+    "duration": "0:39",
+    "note": "Sample edit. Guest name card, B-roll on key words, one big word on screen at a time."
+  },
+  {
+    "id": "wsh-meme-coins",
+    "video": "media/wsh-meme-coins.mp4",
+    "poster": "media/wsh-meme-coins.jpg",
+    "title": "Why they gamble on meme coins",
+    "clientOrShow": "When Shift Happens",
+    "category": "Data graphics",
+    "duration": "0:35",
+    "note": "Sample edit. An on-screen graphic turns the numbers into something you can see."
+  },
+  {
+    "id": "firstpress-own-100",
+    "video": "media/firstpress-own-100.mp4",
+    "poster": "media/firstpress-own-100.jpg",
+    "title": "Own 100% of a small profitable business?",
+    "clientOrShow": "First Press",
+    "category": "Clean title band",
+    "duration": "0:44",
+    "note": "Clipping campaign. Fixed headline band and word-by-word captions, no extra effects."
+  },
+  {
+    "id": "joyce-yes-people",
+    "video": "media/joyce-yes-people.mp4",
+    "poster": "media/joyce-yes-people.jpg",
+    "title": "Matakot ka sa 'yes' people",
+    "clientOrShow": "Joyce Pring",
+    "category": "Taglish",
+    "duration": "0:30",
+    "note": "Sample edit. Taglish captions timed to her speech, plus text-message graphics."
+  },
+  {
+    "id": "rod-multifamily",
+    "video": "media/rod-multifamily.mp4",
+    "poster": "media/rod-multifamily.jpg",
+    "title": "Multifamily is down 30%. He's bullish.",
+    "clientOrShow": "Rod Khleif",
+    "category": "Two-camera",
+    "duration": "0:25",
+    "note": "Sample edit. Cuts between both speakers' cameras, with the key numbers highlighted."
+  }
+]

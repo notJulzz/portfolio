@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julian Lim · Short-Form Video Editor</title>
+  <meta name="description" content="Julian Lim edits Reels, TikToks and YouTube Shorts for creators, podcasts and brands, with strong hooks, clean captions and 48-hour delivery.">
+  <meta name="theme-color" content="#0A0A0C">
+
+  <meta property="og:title" content="Julian Lim · Short-Form Video Editor">
+  <meta property="og:description" content="Reels, TikToks and YouTube Shorts with strong hooks, clean captions and 48-hour delivery.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0C'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='none' stroke='%236366F1' stroke-width='2'/%3E%3Cpath d='M14 12.5v7l5.5-3.5z' fill='%23F5F5F7'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Julian Lim, back to top">
+        <span class="brand-mark" aria-hidden="true"></span>Julian Lim
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Book a Free Sample</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <p class="pill"><span class="dot" aria-hidden="true"></span>Available for new clients</p>
+        <h1>Short-form edits that stop the scroll.</h1>
+        <p class="lead">I edit Reels, TikToks and YouTube Shorts for creators, podcasts and brands. Every clip gets a hook that holds attention, clean captions and tight pacing, and it's ready to post in 48 hours.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">See My Work</a>
+          <a href="#contact" class="btn btn-ghost">Request a Free Test Clip</a>
+        </div>
+        <ul class="hero-meta" aria-label="Highlights">
+          <li>YouTube Shorts</li>
+          <li>Reels</li>
+          <li>TikTok</li>
+          <li>Podcast clips</li>
+          <li>Ads &amp; promos</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">One clip for each style I edit</h2>
+          <p class="muted">Campaign clips are ones I edited for clipping campaigns. Sample edits are free samples I cut from shows' public episodes. Tap any clip to play it.</p>
+        </div>
+        <div class="grid" id="clip-grid" aria-live="polite">
+          <p class="muted grid-status">Loading clips…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="process-title">Three steps from episode to posted</h2>
+        </div>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-num">01</span>
+            <h3>Send your footage</h3>
+            <p class="muted">Share raw clips, a long video or a YouTube link. No brief needed, though notes on your audience help.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num">02</span>
+            <h3>Hook selection &amp; edit</h3>
+            <p class="muted">I pick the strongest moments, cut them to 15–60 seconds, add captions, reframe to 9:16 and level the audio.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num">03</span>
+            <h3>Review &amp; post</h3>
+            <p class="muted">Clips arrive within 48 hours in a shared Drive folder, named and ready to publish.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact-info">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let's make your next clip</h2>
+          <p class="muted">Send a link to your channel or footage and I'll cut a free test clip so you can judge the work before paying anything.</p>
+
+          <div class="email-row">
+            <a class="email" id="email-address" href="mailto:julianlim313@gmail.com">julianlim313@gmail.com</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="copy-email">Copy Email</button>
+          </div>
+        </div>
+
+        <form class="card form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- REPLACE with your free key from https://web3forms.com -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="New inquiry from your portfolio">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-url">Channel or profile link</label>
+            <input id="f-url" name="channel_url" type="url" inputmode="url" placeholder="https://youtube.com/@yourchannel">
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-package">What are you looking for?</label>
+            <select id="f-package" name="looking_for">
+              <option value="Editor role">An editor for my team</option>
+              <option value="Freelance clips">Freelance clips</option>
+              <option value="Free test clip">A free test clip first</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="4" required placeholder="Tell me what you make and how often you post."></textarea>
+            <p class="error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send inquiry</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="muted">© <span id="year">2026</span> Julian Lim. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
